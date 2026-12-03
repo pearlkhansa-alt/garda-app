@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:garda/core/theme/app_theme.dart';
-import 'package:garda/features/home/main_navigation_screen.dart';
+import 'features/auth/screens/login_screen.dart';
+import 'theme/garda_colors.dart';
 
 void main() {
   runApp(const GardaApp());
@@ -12,10 +12,12 @@ class GardaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Garda',
+      title: 'Garda Keasramaan',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      home: const MainNavigationScreen(),
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: GardaColors.bg,
+      ),
+      home: const LoginScreen(),
     );
   }
 }
